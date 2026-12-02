@@ -13,7 +13,7 @@ import ach5 from "./assets/achievement-5.jpg";
 const ACHIEVEMENTS = [
   { img: ach1, title: "National BJJ No-Gi Gold Medal", note: "26 Feb 2024 · Pakistan grappling federation" },
   { img: ach2, title: "Hamaray Hero Award", note: "2026 · PSL-2026" },
-  { img: ach3, title: "National MMA Bronze Medal", note: "2022 · National Fightin Tournament (NFT)" },
+  { img: ach3, title: "National MMA Bronze Medal", note: "2022 · National Fighting Tournament (NFT)" },
   { img: ach4, title: "Black Belt, By Pakistan Ju-Jitsu Federation", note: "2026" },
   { img: ach5, title: "First BJJ Blue and Purple Belt in Balochistan", note: "10 April 2026" },
 ];
