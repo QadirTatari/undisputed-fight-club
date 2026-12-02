@@ -19,12 +19,7 @@ export default function Footer() {
           <div>
             <h3 className="footer-heading">4:00 P.M. to 6:00 P.M.</h3>
             <p className="footer-text">
-              {ACADEMY_INFO.openingHours.map((line) => (
-                <Fragment key={line}>
-                  {line}
-                  <br />
-                </Fragment>
-              ))}
+              4:00 P.M. to 6:00 P.M.<
             </p>
           </div>
 
