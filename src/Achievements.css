@@ -1,0 +1,88 @@
+/* Achievements: endless auto-sliding photos, pure CSS animation. */
+
+.ach-marquee {
+  --ach-gap: 1.25rem;   /* space between photos: change this one value */
+  --ach-speed: 35s;     /* time for one full loop: smaller = faster */
+
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
+}
+
+.ach-track {
+  display: flex;
+  width: max-content;
+  animation: ach-scroll var(--ach-speed) linear infinite;
+  will-change: transform;
+}
+
+/* Pause while someone hovers or tabs into the slider */
+.ach-marquee:hover .ach-track,
+.ach-marquee:focus-within .ach-track {
+  animation-play-state: paused;
+}
+
+.ach-group {
+  display: flex;
+  gap: var(--ach-gap);
+  padding-right: var(--ach-gap); /* same as the gap, so the loop has no jump */
+}
+
+.ach-slide {
+  position: relative;
+  flex: 0 0 min(70vw, 300px);
+  margin: 0;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #1a1a1a;
+}
+
+.ach-slide img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+}
+
+.ach-slide figcaption {
+  position: absolute;
+  inset: auto 0 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  padding: 2.5rem 1rem 1rem;
+  color: #fff;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0));
+}
+
+.ach-slide figcaption span {
+  font-size: 0.9rem;
+  opacity: 0.8;
+}
+
+/* Move left by exactly one copy of the list, then start over */
+@keyframes ach-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* Visitors who prefer reduced motion get a normal swipeable row instead */
+@media (prefers-reduced-motion: reduce) {
+  .ach-marquee {
+    overflow-x: auto;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  .ach-track {
+    animation: none;
+  }
+
+  .ach-group[aria-hidden="true"] {
+    display: none;
+  }
+}
